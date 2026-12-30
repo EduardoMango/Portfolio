@@ -65,12 +65,23 @@ npm run preview
 
 `wrangler.jsonc` is configured to serve `./dist` with observability enabled and a custom domain route for `eduardomango.com.ar`.
 
+### Manual deploy
+
 ```bash
-npm run build
-npx wrangler deploy
+npx wrangler login   # first time only
+npm run deploy       # runs type-check, build, and wrangler deploy
 ```
 
-Make sure you are authenticated with Cloudflare (`npx wrangler login`) and that the `eduardomango.com.ar` zone is active on your Cloudflare account.
+### Automatic deploy (GitHub Actions)
+
+Every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds `./dist` and deploys using the project-pinned Wrangler version.
+
+Configure these two repository secrets in **GitHub → Settings → Secrets and variables → Actions**:
+
+1. `CLOUDFLARE_ACCOUNT_ID` — found on the right sidebar of your Cloudflare Dashboard (or via `npx wrangler whoami`).
+2. `CLOUDFLARE_API_TOKEN` — create an API token in **Cloudflare Dashboard → My Profile → API Tokens → Create Token** using the **Edit Cloudflare Workers** template (or custom permissions: **Account → Workers Scripts: Edit**, **Account → Account Settings: Read**, and **Zone → Workers Routes: Edit** scoped to `eduardomango.com.ar`).
+
+Make sure the `eduardomango.com.ar` zone is active on your Cloudflare account so the custom domain route binds cleanly on deploy.
 
 ## Documentation
 
