@@ -1,0 +1,74 @@
+---
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '../styles/global.css';
+import { META, SITE } from '../data/content';
+---
+
+<!doctype html>
+<html lang="en" data-lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={SITE.url} />
+
+    <title>{META.title.en}</title>
+    <meta name="description" content={META.description.en} />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={SITE.url} />
+    <meta property="og:title" content={META.title.en} />
+    <meta property="og:description" content={META.description.en} />
+    <meta property="og:site_name" content={SITE.name} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={META.title.en} />
+    <meta name="twitter:description" content={META.description.en} />
+
+    <!-- Pre-paint zero-permission language detection (prevents flash) -->
+    <script is:inline>
+      (function () {
+        var lang = 'en';
+        try {
+          var saved = localStorage.getItem('lang');
+          if (saved === 'en' || saved === 'es') {
+            lang = saved;
+          } else {
+            var nav = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+            if (typeof nav === 'string' && nav.toLowerCase().indexOf('es') === 0) {
+              lang = 'es';
+            }
+          }
+        } catch (e) {
+          lang = 'en';
+        }
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('lang', lang);
+      })();
+    </script>
+  </head>
+  <body class="relative min-h-screen bg-black text-[#F4F4F5] font-sans antialiased">
+    <slot />
+
+    <script>
+      import { initAntigravityCanvas } from '../scripts/antigravity-canvas';
+      import { initI18n } from '../scripts/i18n';
+      import { initNavSpy } from '../scripts/nav-spy';
+      import { initCopyEmail } from '../scripts/copy-email';
+
+      initI18n();
+      initAntigravityCanvas();
+      initNavSpy();
+      initCopyEmail();
+    </script>
+  </body>
+</html>

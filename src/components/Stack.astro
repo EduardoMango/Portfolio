@@ -1,0 +1,74 @@
+---
+import { ADDITIONAL_STACK, CORE_STACK, SECTION_TITLES } from '../data/content';
+---
+
+<section id="stack" class="scroll-mt-16" aria-labelledby="heading-stack">
+  <div class="sticky top-0 z-20 -mx-6 mb-8 border-b border-[#1F1F23] bg-black/75 px-6 py-3.5 backdrop-blur-md md:-mx-12 md:px-12 lg:static lg:mx-0 lg:mb-10 lg:border-b-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+    <h2 id="heading-stack" class="font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#71717A]">
+      <span class="lang-en">{SECTION_TITLES.stack.en}</span>
+      <span class="lang-es">{SECTION_TITLES.stack.es}</span>
+    </h2>
+  </div>
+
+  <div class="space-y-10">
+    <div>
+      <h3 class="mb-4 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#71717A]">
+        <span class="lang-en">{SECTION_TITLES.coreStack.en}</span>
+        <span class="lang-es">{SECTION_TITLES.coreStack.es}</span>
+      </h3>
+
+      <dl class="divide-y divide-[#1F1F23] border-y border-[#1F1F23]">
+        {
+          CORE_STACK.map((row) => (
+            <div class="grid grid-cols-1 gap-1.5 py-4 sm:grid-cols-12 sm:gap-4">
+              <dt class="font-mono text-xs text-[#A1A1AA] sm:col-span-4 sm:pt-0.5">
+                <span class="lang-en">{row.label.en}</span>
+                <span class="lang-es">{row.label.es}</span>
+              </dt>
+              <dd class="font-sans text-[0.875rem] leading-[1.6] text-[#F4F4F5] sm:col-span-8">
+                {typeof row.value === 'string' ? (
+                  row.value
+                ) : (
+                  <>
+                    <span class="lang-en">{row.value.en}</span>
+                    <span class="lang-es">{row.value.es}</span>
+                  </>
+                )}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <div>
+      <h3 class="mb-4 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#71717A]">
+        <span class="lang-en">{SECTION_TITLES.additionalStack.en}</span>
+        <span class="lang-es">{SECTION_TITLES.additionalStack.es}</span>
+      </h3>
+
+      <dl class="divide-y divide-[#1F1F23] border-y border-[#1F1F23]">
+        {
+          ADDITIONAL_STACK.map((row) => (
+            <div class="grid grid-cols-1 gap-1.5 py-4 sm:grid-cols-12 sm:gap-4">
+              <dt class="font-mono text-xs text-[#71717A] sm:col-span-4 sm:pt-0.5">
+                <span class="lang-en">{row.label.en}</span>
+                <span class="lang-es">{row.label.es}</span>
+              </dt>
+              <dd class="font-sans text-[0.875rem] leading-[1.6] text-[#A1A1AA] sm:col-span-8">
+                {typeof row.value === 'string' ? (
+                  row.value
+                ) : (
+                  <>
+                    <span class="lang-en">{row.value.en}</span>
+                    <span class="lang-es">{row.value.es}</span>
+                  </>
+                )}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>

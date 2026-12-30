@@ -1,0 +1,45 @@
+---
+import { FOOTER, SITE } from '../data/content';
+---
+
+<footer class="relative z-10 mt-20 w-full border-t border-[#1F1F23] bg-black lg:mt-24">
+  <div class="mx-auto flex w-full max-w-[1200px] flex-col items-center justify-between gap-4 px-6 py-8 font-mono text-xs md:flex-row md:px-12 lg:px-16">
+    <p class="text-center text-[#71717A] md:text-left">
+      <span class="lang-en">{FOOTER.copy.en}</span>
+      <span class="lang-es">{FOOTER.copy.es}</span>
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center gap-5 text-[#71717A]">
+      <a
+        href={SITE.github}
+        target="_blank"
+        rel="noreferrer noopener"
+        class="transition-colors duration-150 hover:text-[#F4F4F5]"
+      >
+        GitHub
+      </a>
+      <a
+        href={SITE.linkedin}
+        target="_blank"
+        rel="noreferrer noopener"
+        class="transition-colors duration-150 hover:text-[#F4F4F5]"
+      >
+        LinkedIn
+      </a>
+      <a
+        href={`mailto:${SITE.email}`}
+        class="transition-colors duration-150 hover:text-[#F4F4F5]"
+      >
+        Email
+      </a>
+      <a
+        data-cv-link
+        href={SITE.cv.en.href}
+        download={SITE.cv.en.filename}
+        class="transition-colors duration-150 hover:text-[#F4F4F5]"
+      >
+        {FOOTER.cv.en}
+      </a>
+    </div>
+  </div>
+</footer>

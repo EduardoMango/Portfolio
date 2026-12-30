@@ -1,0 +1,59 @@
+---
+import { EXPERIENCE, SECTION_TITLES } from '../data/content';
+---
+
+<section id="experience" class="scroll-mt-16" aria-labelledby="heading-experience">
+  <div class="sticky top-0 z-20 -mx-6 mb-8 border-b border-[#1F1F23] bg-black/75 px-6 py-3.5 backdrop-blur-md md:-mx-12 md:px-12 lg:static lg:mx-0 lg:mb-10 lg:border-b-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+    <h2 id="heading-experience" class="font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#71717A]">
+      <span class="lang-en">{SECTION_TITLES.experience.en}</span>
+      <span class="lang-es">{SECTION_TITLES.experience.es}</span>
+    </h2>
+  </div>
+
+  <ol class="group/list relative space-y-10 border-l border-[#1F1F23] pl-6 sm:space-y-12 sm:pl-8">
+    {
+      EXPERIENCE.map((item) => (
+        <li class="group relative rounded-xl border border-transparent p-1 transition-all duration-200 lg:-mx-4 lg:p-4 lg:hover:border-[#26262B] lg:hover:bg-[#111114]/90 lg:hover:!opacity-100 lg:group-hover/list:opacity-55">
+          <span
+            aria-hidden="true"
+            class="absolute -left-[29px] top-2.5 h-2 w-2 rounded-full border border-[#52525B] bg-black transition-colors duration-200 group-hover:border-white group-hover:bg-white sm:-left-[37px] lg:-left-[21px] lg:top-[22px]"
+          />
+
+          <div class="mb-2 flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+            <h3 class="font-sans text-[1.05rem] font-medium leading-[1.35] tracking-[-0.01em] text-[#F4F4F5]">
+              <span class="lang-en">{item.role.en}</span>
+              <span class="lang-es">{item.role.es}</span>
+            </h3>
+            <span class="shrink-0 font-mono text-xs tracking-[0.03em] text-[#71717A]">
+              <span class="lang-en">{item.date.en}</span>
+              <span class="lang-es">{item.date.es}</span>
+            </span>
+          </div>
+
+          {item.subRole && (
+            <p class="mb-3 font-mono text-[11.5px] leading-[1.45] text-[#71717A]">
+              <span class="lang-en">{item.subRole.en}</span>
+              <span class="lang-es">{item.subRole.es}</span>
+            </p>
+          )}
+
+          <ul class="lang-en mb-4 ml-4 list-disc space-y-2 font-sans text-[0.875rem] leading-[1.6] text-[#A1A1AA] marker:text-[#52525B] [&_strong]:font-medium [&_strong]:text-[#E4E4E7]">
+            {item.highlights.en.map((bullet) => <li set:html={bullet} />)}
+          </ul>
+
+          <ul class="lang-es mb-4 ml-4 list-disc space-y-2 font-sans text-[0.875rem] leading-[1.6] text-[#A1A1AA] marker:text-[#52525B] [&_strong]:font-medium [&_strong]:text-[#E4E4E7]">
+            {item.highlights.es.map((bullet) => <li set:html={bullet} />)}
+          </ul>
+
+          <ul class="flex flex-wrap gap-1.5" aria-label="Technologies used">
+            {item.tags.map((tag) => (
+              <li class="inline-flex h-6 items-center rounded-full border border-white/10 bg-white/[0.05] px-2.5 font-mono text-[11px] leading-none tracking-[0.02em] text-[#D4D4D8]">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ol>
+</section>

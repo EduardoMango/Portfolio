@@ -1,0 +1,63 @@
+---
+import { HERO, SITE } from '../data/content';
+---
+
+<section
+  id="hero"
+  class="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1200px] flex-col justify-between px-6 pt-16 pb-10 md:px-12 lg:px-16 lg:pt-20"
+>
+  <div class="my-auto max-w-3xl">
+    <p class="mb-6 font-mono text-xs tracking-[0.06em] text-[#71717A]">
+      {HERO.eyebrow.en}
+    </p>
+
+    <h1
+      class="mb-4 font-sans text-[clamp(2.75rem,6vw,4.75rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-[#F4F4F5]"
+    >
+      {SITE.name}
+    </h1>
+
+    <p
+      class="mb-6 font-sans text-[clamp(1.125rem,2vw,1.5rem)] font-normal leading-[1.4] tracking-[-0.015em] text-[#A1A1AA]"
+    >
+      <span class="lang-en">{HERO.role.en}</span>
+      <span class="lang-es">{HERO.role.es}</span>
+    </p>
+
+    <p class="mb-10 max-w-xl font-sans text-[0.95rem] leading-[1.65] text-[#A1A1AA]">
+      <span class="lang-en">{HERO.summary.en}</span>
+      <span class="lang-es">{HERO.summary.es}</span>
+    </p>
+
+    <div class="flex flex-wrap items-center gap-3.5">
+      <a
+        href="#about"
+        class="inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 font-mono text-xs font-medium text-black transition-colors duration-150 hover:bg-[#E4E4E7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        <span class="lang-en">{HERO.ctaPrimary.en}</span>
+        <span class="lang-es">{HERO.ctaPrimary.es}</span>
+        <span aria-hidden="true">↓</span>
+      </a>
+
+      <a
+        data-cv-link
+        href={SITE.cv.en.href}
+        download={SITE.cv.en.filename}
+        class="inline-flex h-10 items-center gap-2 rounded-full border border-[#27272A] bg-white/[0.03] px-5 font-mono text-xs font-medium text-[#F4F4F5] transition-colors duration-150 hover:border-[#3F3F46] hover:bg-white/[0.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E4E4E7]"
+      >
+        <span class="lang-en">{HERO.ctaSecondary.en}</span>
+        <span class="lang-es">{HERO.ctaSecondary.es}</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="flex justify-center pt-10">
+    <a
+      href="#about"
+      aria-label={HERO.scrollLabel.en}
+      class="group flex flex-col items-center py-1 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#E4E4E7] rounded"
+    >
+      <span class="scroll-cue-line block h-12 w-px bg-[#3F3F46] transition-colors duration-200 group-hover:bg-[#F4F4F5]"></span>
+    </a>
+  </div>
+</section>

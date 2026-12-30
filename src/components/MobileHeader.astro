@@ -1,0 +1,29 @@
+---
+import { SIDEBAR, SITE } from '../data/content';
+import LangToggle from './LangToggle.astro';
+import SocialLinks from './SocialLinks.astro';
+---
+
+<div class="mb-14 border-b border-[#1F1F23] pb-8 lg:hidden">
+  <div class="mb-5 flex items-center justify-between gap-4">
+    <p class="font-sans text-[0.875rem] leading-[1.6] text-[#A1A1AA]">
+      <span class="lang-en">{SIDEBAR.tagline.en}</span>
+      <span class="lang-es">{SIDEBAR.tagline.es}</span>
+    </p>
+    <LangToggle idPrefix="mobile-lang" />
+  </div>
+
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <SocialLinks compact />
+
+    <a
+      data-cv-link
+      href={SITE.cv.en.href}
+      download={SITE.cv.en.filename}
+      class="inline-flex items-center gap-1 font-mono text-xs text-[#A1A1AA] transition-colors duration-150 hover:text-white"
+    >
+      <span>{SIDEBAR.cvLabel.en}</span>
+      <span aria-hidden="true" class="text-[#71717A]">↓</span>
+    </a>
+  </div>
+</div>

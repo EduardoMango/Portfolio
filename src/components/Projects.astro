@@ -1,0 +1,129 @@
+---
+import { PROJECTS, SECTION_TITLES } from '../data/content';
+---
+
+<section id="projects" class="scroll-mt-16" aria-labelledby="heading-projects">
+  <div class="sticky top-0 z-20 -mx-6 mb-8 border-b border-[#1F1F23] bg-black/75 px-6 py-3.5 backdrop-blur-md md:-mx-12 md:px-12 lg:static lg:mx-0 lg:mb-10 lg:border-b-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+    <h2 id="heading-projects" class="font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#71717A]">
+      <span class="lang-en">{SECTION_TITLES.projects.en}</span>
+      <span class="lang-es">{SECTION_TITLES.projects.es}</span>
+    </h2>
+  </div>
+
+  <div class="group/list space-y-6">
+    {
+      PROJECTS.map((project) => {
+        const imgFilter = project.isDiagram
+          ? 'opacity-95 group-hover:opacity-100'
+          : project.isLightUi
+            ? 'brightness-[0.82] contrast-[1.03] group-hover:brightness-100'
+            : 'brightness-[0.94] group-hover:brightness-100';
+
+        const frameClasses =
+          'block aspect-[16/10] w-full overflow-hidden rounded-lg border border-[#1F1F23] bg-[#070709] transition-colors duration-200 group-hover:border-[#3F3F46]';
+
+        return (
+          <article class="group rounded-xl border border-[#1F1F23] bg-[#0A0A0C] p-5 transition-all duration-200 hover:border-[#3F3F46] hover:bg-[#111114] lg:hover:!opacity-100 lg:group-hover/list:opacity-65">
+            <div class="grid grid-cols-1 items-center gap-5 md:grid-cols-12 md:gap-5">
+              <div class="md:col-span-5">
+                {project.href ? (
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label={`${project.title} (opens in a new tab)`}
+                    class={frameClasses}
+                  >
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt.en}
+                      loading="lazy"
+                      decoding="async"
+                      class={`h-full w-full ${project.isDiagram ? 'object-contain' : 'object-cover object-top'} transition-all duration-200 ${imgFilter}`}
+                    />
+                  </a>
+                ) : (
+                  <div class={frameClasses}>
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt.en}
+                      loading="lazy"
+                      decoding="async"
+                      class={`h-full w-full ${project.isDiagram ? 'object-contain' : 'object-cover object-top'} transition-all duration-200 ${imgFilter}`}
+                    />
+                  </div>
+                )}
+              </div>
+
+              <div class="flex flex-col md:col-span-7">
+                <div class="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+                  {project.href ? (
+                    <h3 class="font-sans text-[1.05rem] font-medium leading-[1.35] tracking-[-0.01em] text-[#F4F4F5]">
+                      <a
+                        href={project.href}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        class="group/link inline-flex items-center gap-1.5 transition-colors duration-150 hover:text-white focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#E4E4E7] rounded"
+                      >
+                        <span>{project.title}</span>
+                        <span
+                          aria-hidden="true"
+                          class="text-sm text-[#71717A] transition-transform duration-150 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-[#F4F4F5]"
+                        >
+                          ↗
+                        </span>
+                      </a>
+                    </h3>
+                  ) : (
+                    <h3 class="font-sans text-[1.05rem] font-medium leading-[1.35] tracking-[-0.01em] text-[#F4F4F5]">
+                      {project.title}
+                    </h3>
+                  )}
+
+                  <span class="inline-flex items-center gap-1.5 rounded-full border border-[#1F1F23] bg-black px-2.5 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#A1A1AA]">
+                    {project.statusDot === 'live' && (
+                      <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
+                    )}
+                    {project.statusDot === 'dev' && (
+                      <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#A1A1AA]" />
+                    )}
+                    <span class="lang-en">{project.status.en}</span>
+                    <span class="lang-es">{project.status.es}</span>
+                  </span>
+                </div>
+
+                <p class="mb-2.5 font-mono text-[11.5px] text-[#71717A]">
+                  <span class="lang-en">{project.subtitle.en}</span>
+                  <span class="lang-es">{project.subtitle.es}</span>
+                </p>
+
+                <p class="font-sans text-[0.875rem] font-medium leading-[1.55] text-[#E4E4E7]">
+                  <span class="lang-en">{project.hook.en}</span>
+                  <span class="lang-es">{project.hook.es}</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-4 border-t border-[#1F1F23]/80 pt-4">
+              <ul class="lang-en mb-4 ml-4 list-disc space-y-1.5 font-sans text-[0.84rem] leading-[1.58] text-[#A1A1AA] marker:text-[#52525B] [&_code]:rounded [&_code]:bg-white/[0.06] [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.78em] [&_code]:text-[#E4E4E7] [&_strong]:font-medium [&_strong]:text-[#E4E4E7]">
+                {project.highlights.en.map((bullet) => <li set:html={bullet} />)}
+              </ul>
+
+              <ul class="lang-es mb-4 ml-4 list-disc space-y-1.5 font-sans text-[0.84rem] leading-[1.58] text-[#A1A1AA] marker:text-[#52525B] [&_code]:rounded [&_code]:bg-white/[0.06] [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.78em] [&_code]:text-[#E4E4E7] [&_strong]:font-medium [&_strong]:text-[#E4E4E7]">
+                {project.highlights.es.map((bullet) => <li set:html={bullet} />)}
+              </ul>
+
+              <ul class="flex flex-wrap gap-1.5" aria-label="Technologies used">
+                {project.tags.map((tag) => (
+                  <li class="inline-flex h-6 items-center rounded-full border border-white/10 bg-white/[0.05] px-2.5 font-mono text-[11px] leading-none tracking-[0.02em] text-[#D4D4D8]">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+</section>

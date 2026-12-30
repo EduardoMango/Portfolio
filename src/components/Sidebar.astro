@@ -1,0 +1,64 @@
+---
+import { HERO, NAV_ITEMS, SIDEBAR, SITE } from '../data/content';
+import LangToggle from './LangToggle.astro';
+import SocialLinks from './SocialLinks.astro';
+---
+
+<aside
+  class="hidden lg:sticky lg:top-0 lg:col-span-5 lg:flex lg:h-[100svh] lg:flex-col lg:justify-between lg:border-r lg:border-[#1F1F23] lg:py-20 lg:pr-10"
+>
+  <div>
+    <div class="mb-12">
+      <a
+        href="#hero"
+        class="mb-2 block font-sans text-[2rem] font-semibold leading-[1.15] tracking-[-0.03em] text-[#F4F4F5] transition-colors duration-150 hover:text-white"
+      >
+        {SITE.name}
+      </a>
+      <p class="mb-3 font-sans text-[1.05rem] font-medium leading-[1.4] tracking-[-0.01em] text-[#A1A1AA]">
+        <span class="lang-en">{HERO.role.en}</span>
+        <span class="lang-es">{HERO.role.es}</span>
+      </p>
+      <p class="max-w-xs font-sans text-[0.875rem] leading-[1.6] text-[#71717A]">
+        <span class="lang-en">{SIDEBAR.tagline.en}</span>
+        <span class="lang-es">{SIDEBAR.tagline.es}</span>
+      </p>
+    </div>
+
+    <nav aria-label="Section navigation" class="flex flex-col gap-3">
+      {
+        NAV_ITEMS.map((item) => (
+          <a
+            href={`#${item.id}`}
+            data-nav-link={item.id}
+            class="group flex w-max items-center gap-3.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#71717A] transition-colors duration-150 hover:text-[#F4F4F5] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#E4E4E7] rounded"
+          >
+            <span class="nav-indicator h-px w-6 bg-[#3F3F46] transition-all duration-200 group-hover:w-10 group-hover:bg-[#A1A1AA]" />
+            <span class="nav-label transition-colors duration-150">
+              <span class="lang-en">{item.label.en}</span>
+              <span class="lang-es">{item.label.es}</span>
+            </span>
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+
+  <div class="mt-12 flex flex-col gap-5 border-t border-[#1F1F23] pt-8">
+    <SocialLinks />
+
+    <div class="flex items-center justify-between gap-4">
+      <LangToggle idPrefix="side-lang" />
+
+      <a
+        data-cv-link
+        href={SITE.cv.en.href}
+        download={SITE.cv.en.filename}
+        class="inline-flex items-center gap-1 font-mono text-xs text-[#A1A1AA] transition-colors duration-150 hover:text-white focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#E4E4E7] rounded"
+      >
+        <span>{SIDEBAR.cvLabel.en}</span>
+        <span aria-hidden="true" class="text-[#71717A]">↓</span>
+      </a>
+    </div>
+  </div>
+</aside>

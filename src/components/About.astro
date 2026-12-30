@@ -1,0 +1,20 @@
+---
+import { ABOUT_PARAGRAPHS, SECTION_TITLES } from '../data/content';
+---
+
+<section id="about" class="scroll-mt-16" aria-labelledby="heading-about">
+  <div class="sticky top-0 z-20 -mx-6 mb-6 border-b border-[#1F1F23] bg-black/75 px-6 py-3.5 backdrop-blur-md md:-mx-12 md:px-12 lg:static lg:mx-0 lg:mb-8 lg:border-b-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+    <h2 id="heading-about" class="font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#71717A]">
+      <span class="lang-en">{SECTION_TITLES.about.en}</span>
+      <span class="lang-es">{SECTION_TITLES.about.es}</span>
+    </h2>
+  </div>
+
+  <div class="lang-en max-w-[62ch] space-y-5 font-sans text-[0.95rem] leading-[1.7] text-[#A1A1AA] [&_strong]:font-medium [&_strong]:text-[#F4F4F5]">
+    {ABOUT_PARAGRAPHS.en.map((p) => <p set:html={p} />)}
+  </div>
+
+  <div class="lang-es max-w-[62ch] space-y-5 font-sans text-[0.95rem] leading-[1.7] text-[#A1A1AA] [&_strong]:font-medium [&_strong]:text-[#F4F4F5]">
+    {ABOUT_PARAGRAPHS.es.map((p) => <p set:html={p} />)}
+  </div>
+</section>

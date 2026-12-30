@@ -1,0 +1,31 @@
+---
+interface Props {
+  idPrefix?: string;
+}
+const { idPrefix = 'lang' } = Astro.props;
+---
+
+<div
+  class="inline-flex items-center rounded-full border border-[#1F1F23] bg-[#0A0A0C] p-0.5 font-mono text-[11px] leading-none"
+  role="group"
+  aria-label="Language switcher"
+>
+  <button
+    type="button"
+    id={`${idPrefix}-en`}
+    data-set-lang="en"
+    aria-pressed="true"
+    class="rounded-full px-2.5 py-1.5 font-medium transition-colors duration-150 hover:text-[#F4F4F5] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#E4E4E7] cursor-pointer"
+  >
+    EN
+  </button>
+  <button
+    type="button"
+    id={`${idPrefix}-es`}
+    data-set-lang="es"
+    aria-pressed="false"
+    class="rounded-full px-2.5 py-1.5 font-medium transition-colors duration-150 hover:text-[#F4F4F5] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#E4E4E7] cursor-pointer"
+  >
+    ES
+  </button>
+</div>
